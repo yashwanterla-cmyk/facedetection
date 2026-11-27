@@ -41,6 +41,9 @@ def create_app(test_config=None):
 
     Path(app.instance_path).mkdir(parents=True, exist_ok=True)
     db.init_app(app)
+    with app.app_context():
+        db.init_db()
+
     init_auth(app)
     csrf.init_app(app)
     app.register_blueprint(auth_bp)
