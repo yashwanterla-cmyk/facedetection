@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Admin sign in · GreenLedger{% endblock %}
+{% block content %}
+<section class="login-layout">
+  <div class="login-art"><div class="login-art-inner"><div class="login-symbol"><i class="bi bi-person-check"></i></div><span class="eyebrow">SMART ATTENDANCE, SIMPLIFIED</span><h1>Every day,<br><em>accounted for.</em></h1><p>Privacy-conscious attendance tools to help your institution focus on what matters.</p><div class="art-footer"><i class="bi bi-shield-lock"></i> Biometric data is encrypted and access-controlled.</div></div></div>
+  <div class="login-form-wrap"><div class="login-form"><div class="mobile-brand"><i class="bi bi-person-bounding-box"></i> GreenLedger</div><span class="eyebrow">ADMIN PORTAL</span><h2>Welcome back</h2><p class="muted">Sign in to manage your attendance workspace.</p>
+    <form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><label class="form-label" for="username">Username</label><div class="input-icon"><i class="bi bi-person"></i><input id="username" name="username" class="form-control" autocomplete="username" required autofocus></div><label class="form-label mt-3" for="password">Password</label><div class="input-icon"><i class="bi bi-lock"></i><input id="password" name="password" type="password" class="form-control" autocomplete="current-password" required></div><button class="btn btn-primary w-100 mt-4">Sign in <i class="bi bi-arrow-right ms-1"></i></button></form><div class="signup-prompt">New to GreenLedger? <a href="{{ url_for('auth.signup') }}">Sign up</a></div>
+  </div></div>
+</section>
+{% endblock %}

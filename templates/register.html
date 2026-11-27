@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Register student · GreenLedger{% endblock %}
+{% block breadcrumb %}Students <i class="bi bi-chevron-right"></i> Register student{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow">STUDENT DIRECTORY</span><h1>Register a student</h1><p>Enter student details and capture a clear, consented face image.</p></div><a class="btn btn-light-outline" href="{{ url_for('students.index') }}"><i class="bi bi-arrow-left me-2"></i>Back to students</a></div>
+<form method="post" id="register-form"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" id="photo-data" name="photo_data">
+<div class="register-grid"><section class="panel form-panel"><h2>Student information</h2><p class="section-subtitle">Use the student's official details.</p><div class="row g-3">
+ <div class="col-md-6"><label class="form-label">Full name</label><input class="form-control" name="name" maxlength="100" required placeholder="e.g. Aanya Sharma"></div>
+ <div class="col-md-6"><label class="form-label">Student ID / Register number</label><input class="form-control" name="student_id" maxlength="40" required placeholder="e.g. CS-2026-014"></div>
+ <div class="col-md-6"><label class="form-label">Department</label><input class="form-control" name="department" maxlength="100" required placeholder="e.g. Computer Science"></div>
+ <div class="col-md-3"><label class="form-label">Year</label><select class="form-select" name="year" required><option value="">Select</option>{% for year in ['1st Year','2nd Year','3rd Year','4th Year','Other'] %}<option>{{ year }}</option>{% endfor %}</select></div>
+ <div class="col-md-3"><label class="form-label">Section</label><input class="form-control" name="section" maxlength="100" required placeholder="e.g. A"></div></div>
+<div class="consent-box"><input type="checkbox" class="form-check-input" id="consent" name="consent" value="yes" required><label for="consent"><b>Consent confirmed</b><span>I confirm the student has been informed about this biometric processing and has provided consent. The face embedding will be encrypted; the photo itself will not be stored.</span></label></div>
+<button class="btn btn-primary mt-4"><i class="bi bi-person-check me-2"></i>Register student</button></section>
+<section class="panel capture-panel"><h2>Face photo</h2><p class="section-subtitle">Face the camera in even light, without obstructions.</p><div class="camera-frame"><video id="camera-video" autoplay playsinline muted></video><canvas id="camera-canvas" hidden></canvas><div class="camera-placeholder" id="camera-placeholder"><i class="bi bi-camera-video"></i><span>Camera preview appears here</span></div><div class="camera-guide"></div></div><div class="camera-controls"><button type="button" class="btn btn-light-outline" id="start-camera"><i class="bi bi-camera-video me-2"></i>Enable camera</button><button type="button" class="btn btn-primary" id="capture-photo" disabled><i class="bi bi-camera me-2"></i>Capture photo</button></div><div class="capture-status" id="capture-status">No image captured yet.</div></section></div>
+</form>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/camera.js') }}"></script>{% endblock %}

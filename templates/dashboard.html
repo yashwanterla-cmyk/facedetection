@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · GreenLedger{% endblock %}
+{% block breadcrumb %}Overview <i class="bi bi-chevron-right"></i> Dashboard{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow">YOUR OVERVIEW</span><h1>Good day, {{ admin_username }} <span class="wave">✦</span></h1><p>Here’s what’s happening with attendance today.</p></div><a class="btn btn-primary" href="{{ url_for('recognition.page') }}"><i class="bi bi-camera-video me-2"></i>Start recognition</a></div>
+<div class="stats-grid">
+ <article class="stat-card"><div class="stat-icon mint"><i class="bi bi-people"></i></div><span class="stat-label">REGISTERED STUDENTS</span><strong>{{ total }}</strong><small>Active student profiles</small><span class="stat-accent"></span></article>
+ <article class="stat-card"><div class="stat-icon green"><i class="bi bi-person-check"></i></div><span class="stat-label">PRESENT TODAY</span><strong>{{ present }}</strong><small>{{ (present / total * 100)|round|int if total else 0 }}% of registered students</small><span class="stat-accent"></span></article>
+ <article class="stat-card"><div class="stat-icon amber"><i class="bi bi-person-dash"></i></div><span class="stat-label">NOT YET PRESENT</span><strong>{{ absent }}</strong><small>As of today</small><span class="stat-accent"></span></article>
+ <article class="stat-card"><div class="stat-icon blue"><i class="bi bi-calendar3"></i></div><span class="stat-label">TODAY'S DATE</span><strong class="date-stat">{{ today }}</strong><small>Daily attendance cycle</small><span class="stat-accent"></span></article>
+</div>
+<div class="dashboard-grid">
+ <section class="panel"><div class="panel-heading"><div><h2>Attendance activity</h2><p>Present student check-ins over time</p></div><span class="period-chip">Last 7 days</span></div>
+  {% set max_week = weekly|map(attribute='present')|max if weekly else 1 %}<div class="chart-area">{% for day in weekly %}<div class="chart-column"><span class="chart-value">{{ day.present or 0 }}</span><div class="chart-bar" style="height:{{ ((day.present or 0) / (max_week or 1) * 100)|int }}%"></div><span class="chart-label">{{ day.date[5:] }}</span></div>{% else %}<div class="empty-state">Attendance activity will appear here.</div>{% endfor %}</div>
+  <div class="chart-footnote"><span><i class="bi bi-circle-fill"></i> Present check-ins</span><span>{{ month_total }} check-ins this month · {{ monthly|length }} active days</span></div>
+ </section>
+ <section class="panel"><div class="panel-heading"><div><h2>Quick actions</h2><p>Common tasks for your workspace</p></div></div>
+  <div class="quick-actions"><a href="{{ url_for('students.register') }}"><span class="quick-icon"><i class="bi bi-person-plus"></i></span><span><b>Register student</b><small>Add a student profile</small></span><i class="bi bi-arrow-up-right"></i></a><a href="{{ url_for('reports.index') }}"><span class="quick-icon violet"><i class="bi bi-file-earmark-bar-graph"></i></span><span><b>View reports</b><small>Search and export records</small></span><i class="bi bi-arrow-up-right"></i></a><a href="{{ url_for('recognition.page') }}"><span class="quick-icon amber"><i class="bi bi-camera"></i></span><span><b>Mark attendance</b><small>Open the live scanner</small></span><i class="bi bi-arrow-up-right"></i></a></div>
+ </section>
+</div>
+<section class="panel recent-panel"><div class="panel-heading"><div><h2>Recent attendance</h2><p>Latest activity across your organization</p></div><a class="text-link" href="{{ url_for('reports.index') }}">View all <i class="bi bi-arrow-right"></i></a></div>
+ <div class="table-responsive"><table class="table data-table"><thead><tr><th>STUDENT</th><th>DEPARTMENT</th><th>DATE</th><th>CHECK-IN</th><th>STATUS</th></tr></thead><tbody>{% for row in recent %}<tr><td><span class="table-avatar">{{ row.name[:1]|upper }}</span><b>{{ row.name }}</b><span class="secondary-id">{{ row.student_id }}</span></td><td>{{ row.department }}</td><td>{{ row.date }}</td><td>{{ row.check_in_time or '—' }}</td><td><span class="badge-status {{ row.status }}">{{ row.status|capitalize }}</span></td></tr>{% else %}<tr><td colspan="5"><div class="empty-state">No attendance records yet. Start a recognition session to get going.</div></td></tr>{% endfor %}</tbody></table></div>
+</section>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Administrator sign up · GreenLedger{% endblock %}
+{% block content %}
+<section class="login-layout">
+  <div class="login-art"><div class="login-art-inner"><div class="login-symbol"><i class="bi bi-person-plus"></i></div><span class="eyebrow">A SECURE ADMIN WORKSPACE</span><h1>Join your<br><em>team.</em></h1><p>Create an administrator account to manage attendance for your organization.</p><div class="art-footer"><i class="bi bi-shield-lock"></i> Passwords are securely hashed.</div></div></div>
+  <div class="login-form-wrap"><div class="login-form"><div class="mobile-brand"><i class="bi bi-person-bounding-box"></i> GreenLedger</div><span class="eyebrow">ADMIN PORTAL</span><h2>Create your account</h2><p class="muted">Choose your username and a strong password.</p>
+    <div class="privacy-note warning-note signup-warning"><i class="bi bi-exclamation-triangle"></i><div><b>Administrator access</b><span>Anyone who can reach this page can create an admin account. Only expose this app on a trusted network.</span></div></div>
+    <form method="post" class="signup-form"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label class="form-label mt-3" for="signup-username">Username</label><div class="input-icon"><i class="bi bi-person"></i><input id="signup-username" name="username" class="form-control" minlength="3" maxlength="32" autocomplete="username" required></div>
+      <label class="form-label mt-3" for="signup-password">Password</label><div class="input-icon"><i class="bi bi-lock"></i><input id="signup-password" name="password" type="password" class="form-control" minlength="12" autocomplete="new-password" required></div>
+      <label class="form-label mt-3" for="confirm-password">Confirm password</label><div class="input-icon"><i class="bi bi-lock-fill"></i><input id="confirm-password" name="confirm_password" type="password" class="form-control" minlength="12" autocomplete="new-password" required></div>
+      <button class="btn btn-primary w-100 mt-4">Create account <i class="bi bi-arrow-right ms-1"></i></button>
+    </form>
+    <div class="signup-prompt">Already have an account? <a href="{{ url_for('auth.login') }}">Sign in</a></div>
+  </div></div>
+</section>
+{% endblock %}

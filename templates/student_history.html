@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}{{ student.name }} history · GreenLedger{% endblock %}
+{% block breadcrumb %}Students <i class="bi bi-chevron-right"></i> Attendance history{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow">{{ student.student_id }}</span><h1>{{ student.name }}</h1><p>{{ student.department }} · {{ student.year }} · Section {{ student.section }}</p></div><a class="btn btn-light-outline" href="{{ url_for('students.index') }}"><i class="bi bi-arrow-left me-2"></i>Students</a></div>
+<section class="panel"><div class="panel-heading"><div><h2>Attendance history</h2><p>{{ records|length }} recorded days</p></div></div><div class="table-responsive"><table class="table data-table"><thead><tr><th>DATE</th><th>CHECK-IN</th><th>STATUS</th><th>SOURCE</th></tr></thead><tbody>{% for row in records %}<tr><td>{{ row.date }}</td><td>{{ row.check_in_time or '—' }}</td><td><span class="badge-status {{ row.status }}">{{ row.status|capitalize }}</span></td><td>{{ row.source|capitalize }}</td></tr>{% else %}<tr><td colspan="4"><div class="empty-state">No attendance history yet.</div></td></tr>{% endfor %}</tbody></table></div></section>
+{% endblock %}
